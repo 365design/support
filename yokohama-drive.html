@@ -217,9 +217,18 @@ function wall(mat,A,B,C,D,uv){
  let a=project(mix3(A,B,u)),b=project(mix3(A,B,v)),c=project(mix3(D,C,v)),d=project(mix3(D,C,u));
  if(max(a[0],b[0])<0||min(a[0],b[0])>W||abs(a[0]-b[0])<.13)return;
  let n=clamp(Math.ceil(abs(a[2]-b[2])/max(a[2],b[2])*abs(a[0]-b[0])/10),1,34);
- let t=u;
+ // Subdivide at equal screen intervals. Uniform world steps give
+ // oversized facets near the eye and stair-stepped shop windows.
+ const scaleA=a[2],scaleB=b[2];
+ let left=clamp((0-a[0])/(b[0]-a[0]),0,1),right=clamp((W-a[0])/(b[0]-a[0]),0,1);
+ let lo=min(left,right),hi=max(left,right);
+ let change=abs((d[1]-a[1])-(c[1]-b[1]));
+ n=clamp(Math.ceil(max((hi-lo)*change/3.0,n*(hi-lo))),1,144);
+ const parameter=x=>mix(u,v,x*scaleB/((1-x)*scaleA+x*scaleB));
+ let t=parameter(lo);if(lo>0){a=project(mix3(A,B,t));d=project(mix3(D,C,t))}
+ if(hi<1){b=project(mix3(A,B,parameter(hi)));c=project(mix3(D,C,parameter(hi)))}
  for(let j=1;j<=n;j++){
-  let k=mix(u,v,j/n),e=n===1?b:project(mix3(A,B,k)),g=n===1?c:project(mix3(D,C,k)),w=e[0]-a[0],h=(d[1]+g[1]-a[1]-e[1])*.5;
+  let k=parameter(mix(lo,hi,j/n)),e=n===1?b:project(mix3(A,B,k)),g=n===1?c:project(mix3(D,C,k)),w=e[0]-a[0],h=(d[1]+g[1]-a[1]-e[1])*.5;
   if(max(e[0],a[0])>0&&min(e[0],a[0])<W&&h>.05&&abs(w)>.01){
    let U=mix(uv[0][0],uv[1][0],t),V=mix(uv[0][0],uv[1][0],k),Y=mix(uv[0][1],uv[1][1],t),Z=mix(uv[0][1],uv[1][1],k);
    let dy=e[1]-a[1];
