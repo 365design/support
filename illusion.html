@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動いていないのに動いて見える図形</title>
+<style>
+:root{color-scheme:light dark;--page:#f6f6f4;--text-primary:#191919;--text-secondary:#5e5e5e;--line:#b8b8b4;--btn:#ffffff;--bg-accent:#dbe9fb;--text-accent:#0c447c}
+@media (prefers-color-scheme:dark){:root{--page:#161616;--text-primary:#efefef;--text-secondary:#b3b3b3;--line:#4a4a4a;--btn:#242424;--bg-accent:#0c447c;--text-accent:#e6f1fb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text-primary);font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:20px;line-height:1.4;margin:0 0 4px}
+.lead{margin:0 0 12px;font-size:14px;color:var(--text-secondary)}
+button{font:inherit;font-size:15px;color:var(--text-primary);background:var(--btn);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid #378add;outline-offset:2px}
+.note{font-size:13px;color:var(--text-secondary);margin:16px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>動いていないのに動いて見える図形</h1>
+<p class="lead">図形の位置は固定です。変わっているのは色だけです。</p>
+<canvas id="cv" role="img" aria-label="灰色の背景に、中央と輪に並んだ7個の虹色の図形。位置は動いていない" style="display:block;width:100%;height:360px;border-radius:12px;"></canvas>
+<p id="now" style="font-size:14px;color:var(--text-secondary);margin:8px 0 0;text-align:center;">渦</p>
+<div id="pad" style="display:grid;grid-template-columns:repeat(3,minmax(0,88px));justify-content:center;gap:8px;margin-top:8px;">
+<button data-m="up" aria-pressed="false" style="min-height:44px;grid-column:2;">↑ 上</button>
+<button data-m="left" aria-pressed="false" style="min-height:44px;grid-column:1;">← 左</button>
+<button data-m="down" aria-pressed="false" style="min-height:44px;">↓ 下</button>
+<button data-m="rightward" aria-pressed="false" style="min-height:44px;">→ 右</button>
+</div>
+<div id="btns" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;">
+<button data-m="auto" aria-pressed="true" style="min-height:44px;">おまかせ</button>
+<button data-m="swirl" aria-pressed="false" style="min-height:44px;">渦</button>
+<button data-m="burst" aria-pressed="false" style="min-height:44px;">爆発</button>
+<button data-m="suck" aria-pressed="false" style="min-height:44px;">吸い込み</button>
+<button data-m="wave" aria-pressed="false" style="min-height:44px;">うねうね</button>
+<button data-m="beat" aria-pressed="false" style="min-height:44px;">どくどく</button>
+</div>
+<div style="display:flex;align-items:center;gap:12px;margin:12px 0;">
+<label for="sp" style="font-size:14px;color:var(--text-secondary);">速さ</label>
+<input type="range" id="sp" min="2" max="100" step="1" value="80" style="flex:1;min-width:0;">
+<span id="so" style="font-size:14px;font-weight:500;min-width:44px;text-align:right;">80%</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+<button id="tr" aria-pressed="false" style="min-height:44px;">種明かし</button>
+<button id="pp" style="min-height:44px;">止める</button>
+</div>
+<p class="note">細いフチの色を、中の色より少し早く、または遅く変えると、脳はそれを動きと受け取ります。「種明かし」を押すとそのずれがなくなり、動く感じが消えます。色がチカチカするので、目が疲れたら止めてください。</p>
+</main>
+<script>
+(function(){
+function el(i){return document.getElementById(i);}
+var T=2*Math.PI,Q=Math.PI/2,H=360,W=0,cv=el('cv'),g=cv.getContext('2d'),mode='auto',phase=0,time=0,last=0,speed=80,reveal=false;
+var names={swirl:'渦',burst:'爆発',suck:'吸い込み',wave:'うねうね',beat:'どくどく',up:'上へ',down:'下へ',left:'左へ',rightward:'右へ'},dirs={up:[0,-1,0],down:[0,1,0],left:[-1,0,0],rightward:[1,0,0]},order=['swirl','burst','wave','suck','beat'];
+var bs=[].slice.call(document.querySelectorAll('#pad button,#btns button')),pp=el('pp'),sp=el('sp'),tr=el('tr');
+var still=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches,run=!still;
+function verts(kind){var v=[],n,i,a,r;
+if(kind===0){for(i=0;i<30;i++)v.push([Math.cos(i*T/30),Math.sin(i*T/30)]);return v;}
+if(kind===3){for(i=0;i<10;i++){a=-Q+i*T/10;r=i%2?0.56:1.15;v.push([r*Math.cos(a),r*Math.sin(a)]);}return v;}
+n=kind===1?4:kind===2?6:3;r=kind===2?1.05:1.18;
+for(i=0;i<n;i++){a=-Q+i*T/n+(kind===1?Math.PI/4:0);v.push([r*Math.cos(a),r*Math.sin(a)]);}return v;}
+function segs(kind){var v=verts(kind),out=[],k=Math.max(1,Math.round(30/v.length)),i,j;
+for(i=0;i<v.length;i++){var p=v[i],q=v[(i+1)%v.length],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),nx=dy/l,ny=-dx/l;
+if(nx*(p[0]+q[0])+ny*(p[1]+q[1])<0){nx=-nx;ny=-ny;}
+for(j=0;j<k;j++){var a=j/k,b=(j+1)/k,x1=p[0]+dx*a,y1=p[1]+dy*a,x2=p[0]+dx*b,y2=p[1]+dy*b;out.push([x1,y1,x2,y2,nx,ny,Math.atan2(y1+y2,x1+x2)]);}}
+return out;}
+var S=[0,1,2,3,4].map(segs),O=[{r:0,a:0,k:3,ring:0,n:1}],i;
+for(i=0;i<6;i++)O.push({r:0.66,a:i*T/6,k:[0,1,4][i%3],ring:1,n:i%2});
+function size(){var d=window.devicePixelRatio||1;W=cv.clientWidth||340;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);}
+function col(p){return 'rgb('+[0,1,2].map(function(i){return Math.round(128+100*Math.cos(p+i*T/3));}).join(',')+')';}
+function current(){return mode==='auto'?order[Math.floor(time/4)%order.length]:mode;}
+function flow(o,m){var c=Math.cos(o.a),s=Math.sin(o.a),w;
+if(dirs[m])return dirs[m];
+if(o.ring===0){if(m==='burst')return [0,0,1];if(m==='suck')return [0,0,-1];if(m==='swirl')return [0,0,Math.sin(time*T/3)>0?1:-1];}
+if(m==='swirl'){return [-s,c,0];}
+if(m==='burst')return [c,s,0];
+if(m==='suck')return [-c,-s,0];
+if(m==='wave'){w=time*T/2.5+o.a*2+o.ring*Math.PI/2;return [Math.cos(w),Math.sin(w),0];}
+return [0,0,Math.sin(time*T/2+o.n*Math.PI)>=0?1:-1];}
+function draw(){
+var m=current(),R=(Math.min(W,H)/2-4)/1.02,u=R*0.23;R=R*0.98;
+g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,W,H);g.lineCap='round';g.lineWidth=6;
+O.forEach(function(o){
+var x=W/2+R*o.r*Math.cos(o.a),y=H/2+R*o.r*Math.sin(o.a),f=reveal?[0,0,0]:flow(o,m),q=S[o.k],p=phase+o.a+o.ring,i,s;
+for(i=0;i<q.length;i++){s=q[i];g.strokeStyle=col(p+s[6]-Q*(f[2]+s[4]*f[0]+s[5]*f[1]));g.beginPath();g.moveTo(x+s[0]*u,y+s[1]*u);g.lineTo(x+s[2]*u,y+s[3]*u);g.stroke();}
+if(g.createConicGradient){var c=g.createConicGradient(0,x,y);for(i=0;i<=12;i++)c.addColorStop(i/12,col(p+i*T/12));g.fillStyle=c;}else g.fillStyle=col(p);
+g.beginPath();for(i=0;i<q.length;i++){s=q[i];if(i)g.lineTo(x+s[0]*u,y+s[1]*u);else g.moveTo(x+s[0]*u,y+s[1]*u);}g.closePath();g.fill();
+});
+var label=reveal?'フチのずれをなくした状態':names[m];if(el('now').textContent!==label)el('now').textContent=label;}
+function tick(t){if(!run)return;var dt=last?Math.min(0.05,(t-last)/1000):0;last=t;time+=dt;phase=(phase+dt*T*2.1*speed/100)%T;draw();requestAnimationFrame(tick);}
+function paint(b,on){b.setAttribute('aria-pressed',on?'true':'false');b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':'';}
+function mark(){bs.forEach(function(b){paint(b,b.dataset.m===mode);});paint(tr,reveal);}
+bs.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;reveal=false;time=0;mark();draw();});});
+tr.addEventListener('click',function(){reveal=!reveal;mark();draw();});
+sp.addEventListener('input',function(){speed=+sp.value;el('so').textContent=Math.round(speed)+'%';});
+pp.addEventListener('click',function(){run=!run;pp.textContent=run?'止める':'再生';if(run){last=0;requestAnimationFrame(tick);}});
+window.addEventListener('resize',function(){size();draw();});
+size();mark();draw();
+if(run)requestAnimationFrame(tick);else pp.textContent='再生';
+})();
+</script>
+</body>
+</html>
