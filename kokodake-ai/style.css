@@ -94,6 +94,8 @@ dd:last-of-type{grid-column:1/-1;color:var(--dim);font-size:.87rem}
 .your-turn{margin-left:auto;background:var(--blue);color:white;border-radius:18px 4px 18px 18px}
 .your-turn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .reply{position:relative;margin-left:40px;background:white;color:var(--ink);border-radius:4px 18px 18px 18px}
+.reply.one{background:#dbe8ff}
+.reply.two{background:#ffe6c9}
 .reply strong{display:block;font-size:.83rem;color:var(--blue);margin-bottom:3px}
 .reply.two strong{color:#984108}
 .reply:before{content:"";position:absolute;left:-40px;top:0;width:31px;height:31px;border-radius:10px;background:var(--blue) url("icon.svg") center/cover no-repeat}
