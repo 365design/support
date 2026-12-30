@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kokodake AI requires at least 8 GB of RAM. Check supported devices, learn how to use Kokodake AI (ここだけAI), start an AI Talk, choose a model, resume a download, contact support and manage your data.">
+<meta name="description" content="Kokodake AI requires at least 8 GB of RAM. Check supported devices, learn how to use Kokodake AI (ここだけAI), choose a model, resume a download, contact support and manage your data.">
 <meta name="theme-color" content="#171c4c">
 <meta name="referrer" content="no-referrer">
 <title>Kokodake AI 〜Local LLM〜 | Support and Privacy Policy</title>
@@ -46,7 +46,6 @@
         <p>Ask questions, summarize documents and translate text on your iPhone or iPad. Your chats stay on your device. Once you save a model, you can chat offline.</p>
         <div class="links">
           <a class="cta" href="#start">Get started<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-          <a class="more" href="#ai-talk">AI Talk<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4H9l-5 4v-4a3 3 0 0 1-2-3V7a4 4 0 0 1 4-4Z"/><path d="M11 17h5l4 4v-4a3 3 0 0 0 2-3v-4a3 3 0 0 0-1-2"/></svg></a>
           <a class="more" href="#privacy">Privacy Policy<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -67,54 +66,24 @@
       <h2>Which model should I choose?</h2>
       <dl><div><dt>Qwen 3.5 · 4B</dt><dd>2.74 GB</dd><dd>Everyday questions and writing</dd></div>
 <div><dt>Gemma 4 · E2B</dt><dd>3.11 GB</dd><dd>Summaries and organizing long texts</dd></div>
-<div><dt>TinySwallow · 1.5B Q8</dt><dd>1.65 GB</dd><dd>Japanese conversation and rephrasing</dd></div>
 <div><dt>LFM 2.5 · 1.2B JP</dt><dd>731 MB</dd><dd>Japanese chat with a smaller download</dd></div>
 <div><dt>LLM-jp 4.2 · 8B</dt><dd>5.50 GB</dd><dd>Reasoning in Japanese. Replies may take longer. We recommend at least 12 GB of RAM for this model.</dd></div></dl>
       <p class="note">These are approximate file sizes. Each model also needs working memory (RAM) to run.</p>
     </div>
   </section>
-  <section class="wrap guide talk" id="ai-talk" aria-labelledby="talk-heading">
-    <div>
-      <p class="talk-title">AI Talk</p>
-      <h2 id="talk-heading">Give two AIs a topic and watch them talk to each other</h2>
-      <p class="talk-lead">The models take turns responding to each other in Japanese. You can follow along or join in at any time.</p>
-      <ol>
-        <li><h3>Tap the two speech bubbles</h3><p>Look between New Chat and the settings gear at the top of your iPhone or on the right on iPhone Duo. This button always opens a new AI Talk.</p></li>
-        <li><h3>Choose two saved models</h3><p>The app remembers your last pair. The two AIs use short names such as Gemma 4 and TinySwallow when addressing each other. Tap either name to see the full model names and change your selection.</p></li>
-        <li><h3>Choose a style and enter a topic</h3><p>Choose Debate (激論), Casual chat (雑談) or Meeting (会議). Tap 「AI同士の会話を始める」 to start.</p></li>
-      </ol>
-    </div>
-    <figure class="example">
-      <figcaption>Example debate, translated from Japanese</figcaption>
-      <p class="your-turn"><span>You</span>Which matters more, money or time?</p>
-      <p class="reply one"><strong>Gemma 4</strong>Money. A cab takes 15 minutes instead of an hour on foot. That buys me 45 minutes of free time.</p>
-      <p class="reply two"><strong>TinySwallow</strong>Doesn’t that mean time matters more? You’re willing to pay for it!</p>
-      <p class="your-turn"><span>You</span>What if an hour of overtime paid ¥10,000?</p>
-      <p class="reply one"><strong>Gemma 4</strong>On my kid’s birthday I’d go home. I can’t buy back the moment they blow out the candles.</p>
-    </figure>
-  </section>
   <section id="faq" class="faq">
     <div class="text">
       <h2>FAQ</h2>
-      <details><summary>What if I haven’t saved two models yet?</summary><p>Tap 「1つ目のモデルを選ぶ」 to choose your first model or 「2つ目のモデルを選ぶ」 to add a second. Download a recommendation or import a GGUF file, then tap 「完了」 to return. If one model is ready, you only need one more. Tap 「あとで」 to go back.</p></details>
-<details><summary>How do I join or pause AI Talk?</summary><p>Type in 「会話に参加する」 and tap the up arrow. If an AI is preparing a reply, it starts that reply again with your message in mind. Tap 「一時停止」 to pause and 「再開」 to resume. Loading each model in turn on your device can take time.</p></details>
-<details><summary>What do the bubble colors, tok/s and GPU or CPU mean?</summary><p>The first AI uses light blue bubbles and the second uses light orange. Your messages appear in dark blue on the right. During generation, “tok” counts tokens, the pieces of text the model produces. After each reply, “tok/s” shows the average number of tokens generated per second. GPU or CPU shows which processor produced that reply. Short replies may show only the processor. Use the buttons below the bubble to copy, listen or share.</p></details>
-<details><summary>Why did AI Talk pause automatically?</summary><p>To limit battery use and heat, AI Talk pauses after 20 replies in total across both models. Tap 「再開」 to continue. Resuming or sending your own message resets the count. If AI Talk pauses because the device is hot, let it cool before resuming.</p></details>
-<details><summary>Can AI Talk display tables and code?</summary><p>Yes. Both models’ replies support the same Markdown formatting as regular chat, including headings, bold text, lists, quotes, tables and code. Swipe sideways to read wide tables and long lines of code.</p><p>Tap 「コピー」 in a code block to copy just the code. The copy button below the reply copies the entire answer with its Markdown formatting.</p></details>
-<details><summary>Can I change models during an AI Talk?</summary><p>Tap the sliders at the top right to pause. Tap a model name to change it. Continue (続きから再開), restart the same topic (同じお題で最初から), or choose a new topic (新しいお題で開始). Starting over keeps the previous talk in your history.</p></details>
-<details><summary>How do I return to a previous chat or AI Talk?</summary><p>The app opens a new regular chat when you relaunch it. Open history (会話履歴) or use the magnifying glass to search titles and messages. To continue an AI Talk, open it and tap 「再開」.</p></details>
-<details><summary>Can I chat using a DFlash file?</summary><p>A DFlash file cannot chat on its own. A GGUF file with “dflash-” in its name helps a main model generate replies faster. Choose a chat model from 「おすすめ」 for regular chats or AI Talk. If you already downloaded a DFlash file, you can export or delete it from 「保存済み」.</p></details>
-<details><summary>How do I move a model to another device?</summary><p>In the model list, open 「保存済み」, tap the model’s share icon and choose 「保存」 to save the GGUF file. On the other device, open 「モデルをインポート」 and select the file. The file contains only the model. Your chats and settings stay on the original device.</p></details>
       <details><summary>Can I ask for a reply in another language?</summary><p>Yes. Try asking what a local LLM is. In the same chat, ask for the answer in English. Tap a screenshot below to see the full example.</p><div class="shots"><a class="" href="../start.webp"><img width="1056" height="1536" src="../start.webp" alt="" loading=lazy>Start screen</a><a class="" href="../chat-ja.webp"><img width="1398" height="2034" src="../chat-ja.webp" alt="" loading=lazy>Japanese reply</a><a class="" href="../chat-en.webp"><img width="1398" height="2034" src="../chat-en.webp" alt="" loading=lazy>English reply</a></div></details>
 <details><summary>When do I need an internet connection?</summary><p>Searching for and downloading models requires a connection. You can chat with a saved model in airplane mode. Download cloud photos or documents to your device first.</p></details>
 <details><summary>Can I lock the screen during a download?</summary><p>Yes. You can also switch apps. Keep the app in the background while the download runs. Force-quitting it will interrupt the transfer.</p></details>
 <details><summary>How do I resume an interrupted download?</summary><p>Reconnect to Wi-Fi and tap the progress area at the top. Tap 「途中から再開」 if available, or 「再開」 if you paused the download. If the resume information is unavailable, tap 「再取得」 to start again.</p></details>
 <details><summary>Why does the app say it is running without the GPU?</summary><p>When available memory is low, the app can use the CPU to generate replies. This takes longer, even if you have plenty of free storage. Try a smaller model such as LFM 2.5 1.2B JP.</p></details>
-<details><summary>How do I switch models or see the original suggestions?</summary><p>In a regular chat, tap the model name below the message field to open 「保存済み」. Tap 「このモデルでチャット」 under your preferred model. To see the five starter options, open Settings (「設定」) and tap 「おすすめモデル」.</p></details>
+<details><summary>How do I switch models or see the original suggestions?</summary><p>Tap 「モデルを変更」 at the top, then 「保存済み」. Tap 「このモデルでチャット」 under your preferred model. To see the four starter options, open Settings (「設定」) and tap 「おすすめモデル」.</p></details>
 <details><summary>Why did the app miss part of a photo or PDF?</summary><p>The app detects text, object categories and people on your device and gives the model those findings. It can miss small print or fine details. Use PDFs with selectable text. For a scanned page, try attaching a screenshot as a photo.</p></details>
 <details><summary>How do I enable voice input?</summary><p>Allow microphone and speech recognition access in your device settings. If on-device Japanese speech recognition is unavailable, use the keyboard.</p></details>
 <details><summary>What if the answer is inaccurate?</summary><p>Start a new chat and include your goal and any important details. Try 「再生成」 to regenerate the reply or use a different model. Check important facts against reliable sources.</p></details>
-<details><summary>How do I delete a chat or model?</summary><p>Open chat history, tap the menu (…) next to a chat and choose 「削除」. To delete a model, open 「モデル一覧」 → 「保存済み」 and select 「端末から削除」 from its menu. Your chats remain available after you delete a model.</p></details>
+<details><summary>How do I delete a chat or model?</summary><p>Open chat history at the top left, tap the menu (…) next to a chat and choose 「削除」. To delete a model, open 「モデルを変更」 → 「保存済み」 and select 「端末から削除」 from its menu. Your chats remain available after you delete a model.</p></details>
     </div>
   </section>
   <section class="text" id="contact">
